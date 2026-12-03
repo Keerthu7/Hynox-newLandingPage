@@ -28,6 +28,7 @@ function SamplePhoto({ image, alt, className = '', onClick }: { image: string; a
 }
 
 function ShowcaseVideo({ src, label, className = '' }: { src: string; label: string; className?: string }) {
+  const poster = `/media-previews/${src.slice(1).replace(/\.mp4$/i, '.jpg')}`
   const dialogRef = useRef<HTMLDialogElement>(null)
   const thumbnailRef = useRef<HTMLVideoElement>(null)
   const filmRef = useRef<HTMLVideoElement>(null)
@@ -61,13 +62,13 @@ function ShowcaseVideo({ src, label, className = '' }: { src: string; label: str
 
   return <>
     <button type="button" className={`about-sample about-video ${className}`} onClick={openFilm} aria-label={`Open ${label} in a larger player`}>
-      <video ref={thumbnailRef} src={src} autoPlay muted loop playsInline preload="metadata" onVolumeChange={keepSilent} onLoadedMetadata={event => { keepSilent(event); setRatio(event.currentTarget.videoWidth / event.currentTarget.videoHeight) }} aria-hidden="true" />
+      <video ref={thumbnailRef} src={src} poster={poster} autoPlay muted loop playsInline preload="metadata" onVolumeChange={keepSilent} onLoadedMetadata={event => { keepSilent(event); setRatio(event.currentTarget.videoWidth / event.currentTarget.videoHeight) }} aria-hidden="true" />
       <span className="about-video-control"><Play size={25} fill="currentColor" /></span>
     </button>
     <dialog ref={dialogRef} className="about-film-dialog" aria-label={label} onClick={event => { if (event.target === event.currentTarget) closeFilm() }} onClose={() => { filmRef.current?.pause(); void thumbnailRef.current?.play().catch(() => {}) }}>
       <button type="button" className="about-film-close" aria-label="Close video" onClick={closeFilm}><X size={24} /></button>
       <div className="about-film-frame" style={{ aspectRatio: ratio, width: `min(90vw, ${82 * ratio}dvh, 1200px)` }}>
-        <video ref={filmRef} src={src} muted playsInline preload="none" onVolumeChange={keepSilent} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+        <video ref={filmRef} src={src} poster={poster} muted playsInline preload="none" onVolumeChange={keepSilent} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
         <button type="button" className="about-film-toggle" onClick={toggleFilm} aria-label={playing ? `Pause ${label}` : `Play ${label}`}><span className="about-video-control">{playing ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" />}</span></button>
       </div>
     </dialog>
@@ -118,7 +119,7 @@ export default function AboutShowcase() {
       <Heading note={<>Photography, moving images, and the<br />moments in between.</>}>Visual stories.<br /><em>Creative work.</em></Heading>
       <div className="about-story-grid">
         <div className="about-story-wide"><SamplePhoto image="/img1.png" alt="Illuminated residence and landscaped garden at night" /><ShowcaseVideo src="/promotional%20video1.mp4" label="Promotional video one" /></div>
-        <SamplePhoto image="/about-reference/product-still-clean.png" alt="Amber dropper bottle on stone — Product Photography: An everyday ritual" className="about-story-tall" />
+        <ShowcaseVideo src="/product%20photography.mp4" label="Product photography" className="about-story-tall" />
         <SamplePhoto image="/img3.jpg" alt="Modern glass-fronted commercial building" className="about-story-tall about-story-rotated" />
         <div className="about-story-wide"><SamplePhoto image="/img4.png" alt="Traditional courtyard with stone pillars and timber ceiling" /><ShowcaseVideo src="/promotional%20video2.mp4" label="Promotional video two" /></div>
         <ShowcaseVideo src="/Reel.mp4" label="Brand reel" className="about-story-tall" />
@@ -130,7 +131,7 @@ export default function AboutShowcase() {
     <section className="about-block about-client-work">
       <Topline left="05 / SELECTED CLIENT WORK" right="FEATURED PROJECT" />
       <Heading note={<span className="about-client-name">T3 ASSOCIATES<em>Temple City</em></span>}>Selected<br /><em>client work.</em></Heading>
-      <div className="about-client-grid"><div><SamplePhoto image="/temple-city-client.png" alt="Temple City exterior with timber roof and brick facade" className="about-client-architecture" /></div><div><ShowcaseVideo src="/Temple%20city.mp4" label="Temple City project film for T3 Associates" className="about-client-production" /><p className="about-client-services">BRANDING · PHOTOGRAPHY · VIDEOGRAPHY · CREATIVE PRODUCTION</p><p>Temple City — a project film for T3 Associates.</p></div></div>
+      <div className="about-client-grid"><div><SamplePhoto image="/media-previews/Temple%20city.jpg" alt="Temple City project film still" className="about-client-architecture" /></div><div><ShowcaseVideo src="/Temple%20city.mp4" label="Temple City project film for T3 Associates" className="about-client-production" /><p className="about-client-services">BRANDING · PHOTOGRAPHY · VIDEOGRAPHY · CREATIVE PRODUCTION</p><p>Temple City — a project film for T3 Associates.</p></div></div>
     </section>
 
     <section className="about-block about-partners">

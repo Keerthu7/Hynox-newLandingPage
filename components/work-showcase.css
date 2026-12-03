@@ -135,3 +135,9 @@
   .folio-quote>span:first-child { font-size:62px; }
   .folio-film-dialog { padding:40px 26px; }
 }
+
+.folio-media-preview { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+.folio-scene:has(.folio-media-preview)::before,.folio-scene:has(.folio-media-preview)::after { display:none; }
+.folio-film-dialog { width:min(1000px,92vw);padding:24px;max-height:90svh; }
+.folio-film-dialog video { display:block;width:100%;max-height:68svh;background:#111; }
+.folio-film-dialog h2 { margin:0 40px 16px 0;font-size:26px; }

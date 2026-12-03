@@ -64,15 +64,8 @@ export default function CompanyAbout() {
       <div className="company-values-list">{[['Technology & creativity under one roof', 'We bring software development and brand-building together for connected solutions.'], ['Business-first thinking', 'We understand the challenge before choosing the technology or creative direction.'], ['Practical execution', 'Ideas matter when they are thoughtfully planned, built, and delivered.'], ['Built for evolution', 'We create solutions that can improve as your business develops.']].map(([title, text], index) => <article key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div><ArrowUpRight size={19} aria-hidden="true" /></article>)}</div>
     </section>
 
-    <section className="company-section company-selected">
-      <Label left="07 — SELECTED WORK" right="MADE WITH INTENTION" />
-      <Heading>Ideas brought<br /><span>to life.</span></Heading>
-      <div className="company-selected-intro"><p>Digital platforms, business software, and online stores<br />made with our clients.</p><Link href="/work" className="company-text-link">Explore all works <ArrowUpRight size={15} /></Link></div>
-      <div className="company-work-grid">{[{ name: 'Aharraa', image: '/aharraa_web.png', width: 1901, height: 859, type: 'BUSINESS WEBSITE · FOOD & HOSPITALITY' }, { name: 'Graaps UK', image: '/graaps_web.png', width: 2940, height: 1678, type: 'SHOPIFY · E-COMMERCE' }, { name: 'JP Interiors App', image: '/JpApp_works.png', width: 3840, height: 2160, type: 'MOBILE APP · CUSTOM SOFTWARE' }].map(project => <Link href="/work" className={`company-work-card${project.name === 'Aharraa' ? ' company-work-card-aharraa' : ''}`} key={project.name}><div><Image src={project.image} alt={`${project.name} project by HYNOX`} width={project.width} height={project.height} sizes="(max-width:620px) 88vw, 40vw" /></div><h3>{project.name}</h3><p>{project.type}</p></Link>)}</div>
-    </section>
-
     <section className="company-section company-team">
-      <Label left="08 — THE PEOPLE BEHIND HYNOX" right="ONE TEAM, MANY PERSPECTIVES" />
+      <Label left="07 — THE PEOPLE BEHIND HYNOX" right="ONE TEAM, MANY PERSPECTIVES" />
       <Heading note="Meet the people bringing thoughtful technology and creative ideas to life.">Good work is<br /><span>made together.</span></Heading>
       <div className="company-team-grid">{team.map(([name, role], index) => <article key={name}><div className="company-team-photo"><Image src={`/company-reference/team-0${index + 1}.jpg`} alt={`Illustrative sample portrait for ${role}`} width={616} height={720} sizes="(max-width:620px) 44vw, 27vw" /><span>SAMPLE PROFILE</span></div><div className="company-team-caption"><h3>{name}</h3><span>{role}</span></div></article>)}</div>
       <p className="company-team-note">Demo names and AI-generated sample portraits from the reference — replace with real team details and photos.</p>

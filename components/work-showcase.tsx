@@ -6,9 +6,29 @@ import './work-showcase.css'
 
 type SceneKind = 'architecture' | 'object' | 'arrival' | 'film' | 'vertical' | 'production'
 
+const films: Record<string, string> = {
+  'Temple City': '/Temple%20city.mp4',
+  'Form, in focus': '/product%20photography.mp4',
+  'The art of arrival': '/promotional%20video1.mp4',
+  'Featured film': '/hero%20section-video.mp4',
+  'Stories in a scroll': '/Reel.mp4',
+  'Behind the frame': '/promotional%20video2.mp4',
+  'Temple City project film': '/Temple%20city.mp4',
+  'Temple City case study': '/Temple%20city.mp4',
+}
+const sceneFilms: Record<SceneKind, string> = {
+  architecture: films['Temple City'], object: films['Form, in focus'], arrival: films['The art of arrival'],
+  film: films['Featured film'], vertical: films['Stories in a scroll'], production: films['Behind the frame'],
+}
+const photos: Record<SceneKind, string> = {
+  architecture: '/img1.png', object: '/media-previews/product%20photography.jpg', arrival: '/img4.png',
+  film: '/media-previews/hero%20section-video.jpg', vertical: '/media-previews/Reel.jpg', production: '/img5.png',
+}
+const posterFor = (src: string) => `/media-previews/${src.slice(1).replace(/\.mp4$/i, '.jpg')}`
+
 function Scene({ kind, label, play = false, onPlay, className = '' }: { kind: SceneKind; label: string; play?: boolean; onPlay?: () => void; className?: string }) {
   return <div className={`folio-scene folio-scene-${kind} ${className}`}>
-    <span className="folio-scene-shape" aria-hidden="true" />
+    <img className="folio-media-preview" src={label.startsWith('Temple City') ? posterFor(films['Temple City']) : play ? posterFor(sceneFilms[kind]) : photos[kind]} alt={label} loading="lazy" />
     {play && <button type="button" className="folio-play" aria-label={`Watch ${label.toLowerCase()}`} onClick={onPlay}><Play size={17} fill="currentColor" aria-hidden="true" /></button>}
     <span className="folio-scene-label">{label}</span>
   </div>
@@ -24,8 +44,11 @@ function SectionHeading({ number, label, children, note }: { number: string; lab
 export default function WorkShowcase() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [filmTitle, setFilmTitle] = useState('Project film')
+  const [filmSrc, setFilmSrc] = useState(films['Temple City'])
+  const playerRef = useRef<HTMLVideoElement>(null)
   function openFilm(title: string) {
     setFilmTitle(title)
+    setFilmSrc(films[title])
     dialogRef.current?.showModal()
   }
   return <div className="work-folio">
@@ -47,7 +70,7 @@ export default function WorkShowcase() {
     <section className="folio-section folio-motion">
       <SectionHeading number="02" label="FILM & MOTION" note="A closer look at the ideas, creativity and execution behind our projects.">Work in <em>motion.</em></SectionHeading>
       <Scene kind="film" label="Featured film" play onPlay={() => openFilm('Featured film')} className="folio-featured-film" />
-      <div className="folio-film-caption folio-eyebrow"><span>01 / FEATURED FILM</span><span>PROJECT FILMS · COMING SOON</span></div>
+      <div className="folio-film-caption folio-eyebrow"><span>01 / FEATURED FILM</span><span>PROJECT FILMS</span></div>
       <div className="folio-film-grid">
         <article><Scene kind="vertical" label="Vertical film" play onPlay={() => openFilm('Stories in a scroll')} /><div className="folio-card-title"><h3>Stories in a scroll</h3><span>9:16</span></div><p className="folio-eyebrow">SOCIAL · REELS</p></article>
         <article><Scene kind="production" label="Production still" play onPlay={() => openFilm('Behind the frame')} /><div className="folio-card-title"><h3>Behind the frame</h3><span>16:9</span></div><p className="folio-eyebrow">PRODUCTION · BTS</p></article>
@@ -80,6 +103,6 @@ export default function WorkShowcase() {
       <div className="folio-quote"><span aria-hidden="true">“</span><div><p>Client conversations and testimonial films will be featured here.</p><small>We only publish feedback with client approval.</small></div><span className="folio-eyebrow">TESTIMONIAL FILMS<br />COMING SOON</span></div>
     </section>
 
-    <dialog className="folio-film-dialog" ref={dialogRef} onClick={event => { if (event.target === event.currentTarget) dialogRef.current?.close() }} aria-labelledby="folio-film-title"><button className="folio-dialog-close" type="button" aria-label="Close project preview" onClick={() => dialogRef.current?.close()}><X size={22} /></button><span className="folio-eyebrow">PROJECT FILMS · COMING SOON</span><h2 id="folio-film-title">{filmTitle}</h2><p>The full project film will be featured here soon.</p><a href="/contact">Discuss a project <ArrowUpRight size={16} /></a></dialog>
+    <dialog className="folio-film-dialog" ref={dialogRef} onClose={() => playerRef.current?.pause()} onClick={event => { if (event.target === event.currentTarget) dialogRef.current?.close() }} aria-labelledby="folio-film-title"><button className="folio-dialog-close" type="button" aria-label="Close project preview" onClick={() => dialogRef.current?.close()}><X size={22} /></button><h2 id="folio-film-title">{filmTitle}</h2><video key={filmSrc} ref={playerRef} src={filmSrc} poster={posterFor(filmSrc)} controls autoPlay playsInline preload="metadata" /></dialog>
   </div>
 }
