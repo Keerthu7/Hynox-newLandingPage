@@ -34,8 +34,8 @@ export default function ContactPage() {
           <input id="contact-email" name="email" type="email" autoComplete="email" placeholder="Enter your email" required maxLength={254} />
           <label htmlFor="contact-phone">Phone Number <span>*</span></label>
           <div className="contact-phone-fields"><div className="contact-select"><select name="country" aria-label="Country calling code" defaultValue="+91"><option value="+91">IN +91</option><option value="+1">US +1</option><option value="+44">UK +44</option><option value="+971">AE +971</option><option value="+65">SG +65</option></select><ChevronDown size={14} aria-hidden="true" /></div><input id="contact-phone" name="phone" type="tel" autoComplete="tel-national" placeholder="Enter your phone number" required pattern="[0-9 ()+\-]{7,20}" maxLength={20} /></div>
-          <label htmlFor="contact-service">Service of Interest <span>(Optional)</span></label>
-          <div className="contact-select"><select id="contact-service" name="service" defaultValue=""><option value="">Select a service</option>{['Web Application', 'Mobile App', 'Shopify Store', 'ERP Software', 'Digital Marketing', 'Others'].map(service => <option key={service}>{service}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></div>
+          <label htmlFor="contact-service">Service of Interest <span>*</span></label>
+          <div className="contact-select"><select id="contact-service" name="service" defaultValue="" required><option value="">Select a service</option>{['Web Application', 'Mobile App', 'Shopify Store', 'ERP Software', 'Digital Marketing', 'Photography', 'Videography', 'Branding', 'Others'].map(service => <option key={service}>{service}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></div>
           <label htmlFor="contact-message">Message <span>*</span></label>
           <textarea id="contact-message" name="message" placeholder="Tell us about your project..." rows={5} required maxLength={3000} />
           <button type="submit">Send Message</button>
