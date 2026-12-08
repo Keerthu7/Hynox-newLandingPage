@@ -8,6 +8,8 @@ import AboutShowcase from '@/components/about-showcase'
 import CompanyAbout from '@/components/company-about'
 import Careers from '@/components/careers'
 import ContactPage from '@/components/contact-page'
+import BlogPage from '@/components/blog-page'
+import CaseStudiesPage from '@/components/case-studies-page'
 import { ArrowDown, ArrowUpRight, Menu, X, Play } from 'lucide-react'
 
 const buildServices = [
@@ -40,17 +42,19 @@ function ServiceList({ title, intro, items, id }: { title: string; intro: string
   </section>
 }
 
-type SiteView = 'home' | 'services' | 'work' | 'about' | 'branding' | 'contact' | 'careers'
+type SiteView = 'home' | 'services' | 'work' | 'about' | 'branding' | 'contact' | 'careers' | 'blog' | 'case-studies'
 
 const pageIntros = {
   services: ['SOFTWARE & CREATIVE SERVICES', 'Build your business. Grow your brand.', 'Website development, mobile apps, custom software and creative services from Coimbatore, Tamil Nadu.'],
   work: ['SELECTED PROJECTS', 'Built for real businesses.', 'Explore our e-commerce stores, business websites and custom mobile applications.'],
   about: ['ABOUT HYNOX', 'Technology and creativity. One team.', 'A software development and creative team based in Coimbatore, working with businesses in India and beyond.'],
+  'case-studies': ['CASE STUDIES', 'Real businesses. Considered solutions.', 'A closer look at the challenges, thinking and work behind our client projects.'],
+  blog: ['THE HYNOX JOURNAL', 'Ideas for what comes next.', 'Perspectives on websites, software, e-commerce and digital growth.'],
   careers: ['CAREERS AT HYNOX', 'Build your future with us.', 'Explore opportunities in technology, design and marketing. Find your next role and grow with the HYNOX team.'],
   contact: ['CONTACT HYNOX', 'Your next project starts here.', 'Talk to us about website development, custom software, branding or visual content.'],
 }
 
-export default function SitePage({ view = 'home' }: { view?: SiteView }) {
+export default function SitePage({ view = 'home', children }: { view?: SiteView; children?: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const heroRevealRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -116,9 +120,9 @@ export default function SitePage({ view = 'home' }: { view?: SiteView }) {
   }
   const closeMenu = () => setMenuOpen(false)
   return <><main>
-    <header className="site-header"><Link className="wordmark" href="/" aria-label="Hynox home">HYNOX<span className="wordmark-dot">.</span></Link><nav className={menuOpen ? 'main-nav nav-open' : 'main-nav'} aria-label="Main navigation"><Link href="/#services" onClick={closeMenu}>Services</Link><Link href="/work" onClick={closeMenu}>Work</Link><Link href="/about" onClick={closeMenu}>About</Link><Link href="/careers" onClick={closeMenu} aria-current={view === 'careers' ? 'page' : undefined}>Careers</Link><Link href="/contact" onClick={closeMenu}>Contact</Link></nav><Link className="header-cta" href="/contact">Start a project <ArrowUpRight size={15} /></Link><button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button></header>
-    {view !== 'home' && view !== 'contact' && view !== 'work' && view !== 'about' && view !== 'branding' && <section className="page-intro">
-      <Link href="/" className="eyebrow">HYNOX / HOME</Link>
+    <header className="site-header"><Link className="wordmark" href="/" aria-label="Hynox home">HYNOX<span className="wordmark-dot">.</span></Link><nav className={menuOpen ? 'main-nav nav-open' : 'main-nav'} aria-label="Main navigation"><Link href="/#services" onClick={closeMenu}>Services</Link><Link href="/work" onClick={closeMenu}>Work</Link><Link href="/about" onClick={closeMenu}>About</Link><Link href="/case-studies" onClick={closeMenu} aria-current={view === 'case-studies' ? 'page' : undefined}>Case Studies</Link><Link href="/blog" onClick={closeMenu} aria-current={view === 'blog' ? 'page' : undefined}>Blog</Link><Link href="/careers" onClick={closeMenu} aria-current={view === 'careers' ? 'page' : undefined}>Careers</Link><Link href="/contact" onClick={closeMenu}>Contact</Link></nav><Link className="header-cta" href="/contact">Start a project <ArrowUpRight size={15} /></Link><button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button></header>
+    {view !== 'home' && view !== 'contact' && view !== 'work' && view !== 'about' && view !== 'branding' && !((view === 'blog' || view === 'case-studies' || view === 'careers') && children) && <section className={(view === 'blog' || view === 'case-studies') ? 'page-intro blog-intro' : view === 'careers' ? 'page-intro careers-intro' : 'page-intro'}>
+      {view !== 'blog' && view !== 'case-studies' && view !== 'careers' && <Link href="/" className="eyebrow">HYNOX / HOME</Link>}
       <span className="eyebrow">{pageIntros[view][0]}</span>
       <h1>{pageIntros[view][1]}</h1>
       <p>{pageIntros[view][2]}</p>
@@ -142,7 +146,7 @@ export default function SitePage({ view = 'home' }: { view?: SiteView }) {
     <section className="work" id="work"><div className="work-heading"><div><span className="eyebrow">A FEW THINGS WE&apos;VE MADE / 2022—26</span><h2>Selected work<span className="wordmark-dot">.</span></h2></div><p>Ideas built into real businesses.<br />A selection of collaborations.</p></div><div className="project-grid">{projects.map((project, index) => <a className={`project-card project-${index + 1}`} href="/work" key={project.name}><div className="project-image"><Image src={project.image} alt={project.alt} width={project.width} height={project.height} sizes="(max-width: 640px) 88vw, 45vw" className="project-screenshot" /><span className="project-index">0{index + 1}</span><span className="project-arrow"><ArrowUpRight size={20} /></span></div><div className="project-info"><h3>{project.name}</h3><span>{project.category}</span></div></a>)}</div><a className="all-work-link" href="/contact">Have a project in mind? <span>Tell us about it <ArrowUpRight size={16} /></span></a></section>
     </>}
     {(view === 'home') && <>
-    <section className="clients"><span className="eyebrow">GOOD COMPANY / GOOD WORK</span><h2>Trusted by businesses<br />building their future.</h2><div className="client-marquee" aria-label="Selected client names"><div className="marquee-track"><span>SUGARSTAR</span><span>TEEREX</span><span>TEAM3</span><span>GRAAPS</span><span>KIDO CARE</span><span>AHARRAA</span><span>JP INTERIORS</span><span aria-hidden="true">SUGARSTAR</span><span aria-hidden="true">TEEREX</span><span aria-hidden="true">TEAM3</span></div></div><p className="client-note">A few of the teams we&apos;ve had the pleasure of building with.</p></section>
+    <section className="clients"><span className="eyebrow">GOOD COMPANY / GOOD WORK</span><h2>Trusted by businesses<br />building their future.</h2><div className="client-marquee" aria-label="Selected client names"><div className="marquee-track">{[0, 1].map(copy => <div className="marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>{['SUGARSTAR', 'TEEREX', 'TEAM3 ASSOCIATES', 'GRAAPS', 'KIDO CARE', 'AHARRAA', 'JP INTERIORS'].map(client => <span key={client}>{client}</span>)}</div>)}</div></div><p className="client-note">A few of the teams we&apos;ve had the pleasure of building with.</p></section>
     </>}
     {(view === 'home') && <>
     <section className="story" id="client-review" aria-labelledby="client-review-title">
@@ -165,8 +169,10 @@ export default function SitePage({ view = 'home' }: { view?: SiteView }) {
       </div>
     </section>
     </>}
+    {view === 'case-studies' && (children || <CaseStudiesPage />)}
+    {view === 'blog' && (children || <BlogPage />)}
     {view === 'contact' && <ContactPage />}
-    {view === 'careers' && <Careers />}
+    {view === 'careers' && (children || <Careers />)}
     {view === 'work' && <WorkShowcase />}
     {view === 'branding' && <AboutShowcase />}
     {view === 'about' && <CompanyAbout />}
