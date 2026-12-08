@@ -10,6 +10,8 @@ import Careers from '@/components/careers'
 import ContactPage from '@/components/contact-page'
 import BlogPage from '@/components/blog-page'
 import CaseStudiesPage from '@/components/case-studies-page'
+import ClientLogos from '@/components/client-logos'
+import SiteFooter from '@/components/site-footer'
 import { ArrowDown, ArrowUpRight, Menu, X, Play } from 'lucide-react'
 
 const buildServices = [
@@ -29,7 +31,7 @@ const projects = [
   { name: 'Graaps UK', category: 'Shopify · E-commerce Development', image: '/graaps_web.png', width: 2940, height: 1678, alt: 'Graaps fashion e-commerce website developed by HYNOX' },
   { name: 'JP Interiors App', category: 'Mobile App · Custom Software', image: '/JpApp_works.png', width: 3840, height: 2160, alt: 'JP Interiors mobile application for quotations and business management' },
   { name: 'Aharraa', category: 'Business Website · Web Development', image: '/aharraa_web.png', width: 1901, height: 859, alt: 'Aharraa food business website developed by HYNOX' },
-  { name: 'Team3 Associates', category: 'Business Website · Web Development', image: '/team3_web.png', width: 1355, height: 685, alt: 'Team3 Associates website developed by HYNOX' },
+  { name: 'Team 3 Associates', category: 'Business Website · Web Development', image: '/team3_web.png', width: 1355, height: 685, alt: 'Team 3 Associates website developed by HYNOX' },
 ]
 
 function ServiceList({ title, intro, items, id }: { title: string; intro: string; items: string[][]; id: string }) {
@@ -37,12 +39,12 @@ function ServiceList({ title, intro, items, id }: { title: string; intro: string
     <div className="service-intro"><span className="eyebrow">{title === 'Build' ? '01 / BUILD' : '02 / GROW'}</span><h3>{title === 'Build' ? <>Technology that moves<br />businesses forward.</> : <>Brands built<br />to be seen.</>}</h3><p>{intro}</p></div>
     <div className="service-list">{items.map(([number, name, description]) => {
       const content = <><span className="service-number">{number}</span><div><h4>{name}</h4><p>{description}</p></div><ArrowUpRight aria-hidden="true" size={18} /></>
-      return <Link className="service-row" href={title === 'Grow' ? '/branding' : '/work'} key={name}>{content}</Link>
+      return <Link className="service-row" href={title === 'Grow' ? '/branding' : `/services/${['web-development', 'app-development', 'software-development', 'shopify-development', 'software-development'][Number(number) - 1]}`} key={name}>{content}</Link>
     })}</div>
   </section>
 }
 
-type SiteView = 'home' | 'services' | 'work' | 'about' | 'branding' | 'contact' | 'careers' | 'blog' | 'case-studies'
+type SiteView = 'home' | 'services' | 'work' | 'about' | 'branding' | 'contact' | 'careers' | 'blog' | 'case-studies' | 'legal' | 'service-detail'
 
 const pageIntros = {
   services: ['SOFTWARE & CREATIVE SERVICES', 'Build your business. Grow your brand.', 'Website development, mobile apps, custom software and creative services from Coimbatore, Tamil Nadu.'],
@@ -120,15 +122,16 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
   }
   const closeMenu = () => setMenuOpen(false)
   return <><main>
-    <header className="site-header"><Link className="wordmark" href="/" aria-label="Hynox home">HYNOX<span className="wordmark-dot">.</span></Link><nav className={menuOpen ? 'main-nav nav-open' : 'main-nav'} aria-label="Main navigation"><Link href="/#services" onClick={closeMenu}>Services</Link><Link href="/work" onClick={closeMenu}>Work</Link><Link href="/about" onClick={closeMenu}>About</Link><Link href="/case-studies" onClick={closeMenu} aria-current={view === 'case-studies' ? 'page' : undefined}>Case Studies</Link><Link href="/blog" onClick={closeMenu} aria-current={view === 'blog' ? 'page' : undefined}>Blog</Link><Link href="/careers" onClick={closeMenu} aria-current={view === 'careers' ? 'page' : undefined}>Careers</Link><Link href="/contact" onClick={closeMenu}>Contact</Link></nav><Link className="header-cta" href="/contact">Start a project <ArrowUpRight size={15} /></Link><button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button></header>
-    {view !== 'home' && view !== 'contact' && view !== 'work' && view !== 'about' && view !== 'branding' && !((view === 'blog' || view === 'case-studies' || view === 'careers') && children) && <section className={(view === 'blog' || view === 'case-studies') ? 'page-intro blog-intro' : view === 'careers' ? 'page-intro careers-intro' : 'page-intro'}>
+    <header className="site-header"><Link className="wordmark" href="/" aria-label="Hynox home">HYNOX<span className="wordmark-dot">.</span></Link><nav className={menuOpen ? 'main-nav nav-open' : 'main-nav'} aria-label="Main navigation"><Link href="/#services" onClick={closeMenu}>Services</Link><Link href="/work" onClick={closeMenu}>Work</Link><Link href="/about" onClick={closeMenu}>About</Link><Link href="/careers" onClick={closeMenu} aria-current={view === 'careers' ? 'page' : undefined}>Careers</Link><Link href="/contact" onClick={closeMenu}>Contact</Link></nav><Link className="header-cta" href="/contact">Start a project <ArrowUpRight size={15} /></Link><button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button></header>
+    {view !== 'home' && view !== 'contact' && view !== 'work' && view !== 'about' && view !== 'branding' && view !== 'legal' && view !== 'service-detail' && !((view === 'blog' || view === 'case-studies' || view === 'careers') && children) && <section className={(view === 'blog' || view === 'case-studies') ? 'page-intro blog-intro' : view === 'careers' ? 'page-intro careers-intro' : 'page-intro'}>
       {view !== 'blog' && view !== 'case-studies' && view !== 'careers' && <Link href="/" className="eyebrow">HYNOX / HOME</Link>}
       <span className="eyebrow">{pageIntros[view][0]}</span>
       <h1>{pageIntros[view][1]}</h1>
       <p>{pageIntros[view][2]}</p>
     </section>}
+    {(view === 'legal' || view === 'service-detail') && children}
     {(view === 'home') && <>
-    <section className="hero" id="top"><div className="hero-topline"><span><i className="status-dot" /> INDEPENDENT DIGITAL PARTNER</span><span>BASED IN INDIA · WORKING EVERYWHERE</span></div><div className="hero-copy"><h1>Building brands.<br /><span>Developing technology.</span></h1><div className="hero-aside"><p>HYNOX delivers website development, custom software, branding and digital marketing services to help your business grow.</p><a className="text-link" href="/branding">Explore our digital services <ArrowUpRight size={16} /></a></div></div><div ref={heroRevealRef} className="hero-image"><video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/media-previews/hero%20section-video.jpg" aria-label="HYNOX brand showcase"><source src="/hero%20section-video.mp4" type="video/mp4" /></video><div className="hero-image-caption"><span>DESIGN WITH INTENT.</span><span>TECHNOLOGY WITH PURPOSE.</span></div><a href="/services" className="scroll-cue" aria-label="Scroll to services"><ArrowDown size={17} /></a></div><div className="hero-bottom"><span>ONE PARTNER. TWO CAPABILITIES.</span><span>SCROLL TO EXPLORE ↓</span></div></section>
+    <section className="hero" id="top"><div className="hero-topline"><span><i className="status-dot" /> INDEPENDENT DIGITAL PARTNER</span><span>BASED IN INDIA · WORKING EVERYWHERE</span></div><div className="hero-copy"><h1>Building brands.<br /><span>Developing technology.</span></h1><div className="hero-aside"><p>HYNOX delivers website development, custom software, branding and digital marketing services to help your business grow.</p><a className="text-link" href="/branding">Explore our digital services <ArrowUpRight size={16} /></a></div></div><ClientLogos /><div ref={heroRevealRef} className="hero-image"><video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/media-previews/hero%20section-video.jpg" aria-label="HYNOX brand showcase"><source src="/hero%20section-video.mp4" type="video/mp4" /></video><div className="hero-image-caption"><span>DESIGN WITH INTENT.</span><span>TECHNOLOGY WITH PURPOSE.</span></div><a href="/services" className="scroll-cue" aria-label="Scroll to services"><ArrowDown size={17} /></a></div><div className="hero-bottom"><span>ONE PARTNER. TWO CAPABILITIES.</span><span>SCROLL TO EXPLORE ↓</span></div></section>
     </>}
     {(view === 'home' || view === 'services') && <>
     <section className="services" id="services"><div className="section-heading"><span className="eyebrow">WHAT WE DO / 01—02</span><h2>Made to work.<br /><em>Made to matter.</em></h2><p>We bring the right people and perspectives together to build what your business needs next.</p></div><ServiceList title="Build" intro="Practical technology, thoughtfully made." items={buildServices} id="build"/><ServiceList title="Grow" intro="Distinctive brands with room to grow." items={growServices} id="grow"/></section>
@@ -146,14 +149,11 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
     <section className="work" id="work"><div className="work-heading"><div><span className="eyebrow">A FEW THINGS WE&apos;VE MADE / 2022—26</span><h2>Selected work<span className="wordmark-dot">.</span></h2></div><p>Ideas built into real businesses.<br />A selection of collaborations.</p></div><div className="project-grid">{projects.map((project, index) => <a className={`project-card project-${index + 1}`} href="/work" key={project.name}><div className="project-image"><Image src={project.image} alt={project.alt} width={project.width} height={project.height} sizes="(max-width: 640px) 88vw, 45vw" className="project-screenshot" /><span className="project-index">0{index + 1}</span><span className="project-arrow"><ArrowUpRight size={20} /></span></div><div className="project-info"><h3>{project.name}</h3><span>{project.category}</span></div></a>)}</div><a className="all-work-link" href="/contact">Have a project in mind? <span>Tell us about it <ArrowUpRight size={16} /></span></a></section>
     </>}
     {(view === 'home') && <>
-    <section className="clients"><span className="eyebrow">GOOD COMPANY / GOOD WORK</span><h2>Trusted by businesses<br />building their future.</h2><div className="client-marquee" aria-label="Selected client names"><div className="marquee-track">{[0, 1].map(copy => <div className="marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>{['SUGARSTAR', 'TEEREX', 'TEAM3 ASSOCIATES', 'GRAAPS', 'KIDO CARE', 'AHARRAA', 'JP INTERIORS'].map(client => <span key={client}>{client}</span>)}</div>)}</div></div><p className="client-note">A few of the teams we&apos;ve had the pleasure of building with.</p></section>
-    </>}
-    {(view === 'home') && <>
     <section className="story" id="client-review" aria-labelledby="client-review-title">
       <div className="story-visual">
-        <video ref={reviewVideoRef} id="review-video" poster="/media-previews/review-video.jpg" className="story-video" playsInline webkit-playsinline="true" preload="metadata" onClick={toggleReviewPlayback} onError={() => setReviewPlaybackError(true)} onPlay={() => setReviewPlaying(true)} onPause={() => setReviewPlaying(false)} onEnded={() => setReviewPlaying(false)} aria-label="Client review by Prabhakar S from Team3 Associates" aria-describedby="client-review-description">
+        <video ref={reviewVideoRef} id="review-video" poster="/media-previews/review-video.jpg" className="story-video" playsInline webkit-playsinline="true" preload="metadata" onClick={toggleReviewPlayback} onError={() => setReviewPlaybackError(true)} onPlay={() => setReviewPlaying(true)} onPause={() => setReviewPlaying(false)} onEnded={() => setReviewPlaying(false)} aria-label="Client review by Prabhakar S from Team 3 Associates" aria-describedby="client-review-description">
           <source src="/review-video.mp4#t=0.1" type="video/mp4" />
-          Your browser does not support embedded video. <a href="/review-video.mp4">Watch the Team3 Associates client review.</a>
+          Your browser does not support embedded video. <a href="/review-video.mp4">Watch the Team 3 Associates client review.</a>
         </video>
         <button hidden={reviewPlaybackError || reviewPlaying} className="review-playback" type="button" onClick={toggleReviewPlayback} aria-controls="review-video" aria-label={reviewPlaying ? 'Pause client review' : 'Play client review'}>
           <Play size={24} fill="currentColor" aria-hidden="true" />
@@ -161,10 +161,10 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
       </div>
       <div className="story-copy">
         {reviewPlaybackError && <p role="status">Having trouble playing? <a href="/review-video.mp4" target="_blank" rel="noreferrer">Open the review video</a>.</p>}
-        <span className="eyebrow">CLIENT REVIEW / TEAM3 ASSOCIATES</span>
+        <span className="eyebrow">CLIENT REVIEW / Team 3 Associates</span>
         <h2 id="client-review-title">A website built.<br />A partnership growing.</h2>
-        <p className="story-person">Prabhakar S <span>Team3 Associates</span></p>
-        <p id="client-review-description">Prabhakar S shares Team3 Associates’ experience with HYNOX—from business website development to ongoing brand photography and videography.</p>
+        <p className="story-person">Prabhakar S <span>Team 3 Associates</span></p>
+        <p id="client-review-description">Prabhakar S shares Team 3 Associates’ experience with HYNOX—from business website development to ongoing brand photography and videography.</p>
         <a href="/contact" className="text-link">Discuss your website or brand content <ArrowUpRight size={16} /></a>
       </div>
     </section>
@@ -182,9 +182,9 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
     {(view === 'home' || view === 'services' || view === 'work' || view === 'about' || view === 'branding') && <>
     <section className="contact" id="contact"><div className="contact-intro"><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let&apos;s build<br /><em>something meaningful.</em></h2><p>Tell us a little about what you&apos;re working on. We&apos;ll take it from there.</p><a className="whatsapp-link" href="https://wa.me/918870524355?text=Hi%20Hynox%2C%20I%27d%20like%20to%20start%20a%20project." target="_blank" rel="noreferrer">Prefer WhatsApp? Start a chat <ArrowUpRight size={15} /></a></div></section>
     </>}
-    <footer className="footer"><a className="wordmark" href="/#top">HYNOX<span className="wordmark-dot">.</span></a><span>BUILDING BRANDS. DEVELOPING TECHNOLOGY.</span><a href="mailto:thehynoxofficial@gmail.com">HELLO@HYNOX.IN <ArrowUpRight size={13} /></a><small>© HYNOX 2026</small></footer>
+    <SiteFooter />
     </main>
-    {floatingReviewVisible && <aside className="floating-review" aria-label="Team3 Associates client review">
+    {floatingReviewVisible && <aside className="floating-review" aria-label="Team 3 Associates client review">
       <video ref={floatingVideoRef} id="floating-review-video" poster="/media-previews/review-video.jpg" className="floating-review-video" playsInline preload="metadata" aria-label="Prabhakar S client review">
         <source src="/review-video.mp4#t=0.1" type="video/mp4" />
       </video>
@@ -194,9 +194,9 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
       <span className="floating-review-label"><span /> REVIEW</span>
       <button className="floating-review-close" type="button" aria-label="Close floating review" onClick={() => { floatingVideoRef.current?.pause(); setFloatingReviewVisible(false) }}><X size={14} aria-hidden="true" /></button>
     </aside>}
-    <dialog ref={reviewDialogRef} className="review-dialog" aria-label="Team3 Associates client review" onClose={() => { popupVideoRef.current?.pause(); document.body.style.overflow = '' }} onClick={event => { if (event.target === event.currentTarget) closeFloatingReview() }}>
+    <dialog ref={reviewDialogRef} className="review-dialog" aria-label="Team 3 Associates client review" onClose={() => { popupVideoRef.current?.pause(); document.body.style.overflow = '' }} onClick={event => { if (event.target === event.currentTarget) closeFloatingReview() }}>
       <div className="review-dialog-player">
-        <video ref={popupVideoRef} id="popup-review-video" poster="/media-previews/review-video.jpg" onClick={togglePopupPlayback} playsInline preload="none" onPlay={() => setPopupPlaying(true)} onPause={() => setPopupPlaying(false)} onEnded={() => setPopupPlaying(false)} aria-label="Prabhakar S of Team3 Associates reviews HYNOX">
+        <video ref={popupVideoRef} id="popup-review-video" poster="/media-previews/review-video.jpg" onClick={togglePopupPlayback} playsInline preload="none" onPlay={() => setPopupPlaying(true)} onPause={() => setPopupPlaying(false)} onEnded={() => setPopupPlaying(false)} aria-label="Prabhakar S of Team 3 Associates reviews HYNOX">
           <source src="/review-video.mp4#t=0.1" type="video/mp4" />
         </video>
         <button hidden={popupPlaying} className="review-playback" type="button" onClick={togglePopupPlayback} aria-controls="popup-review-video" aria-label={popupPlaying ? 'Pause review' : 'Play review'}>

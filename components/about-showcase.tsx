@@ -105,13 +105,13 @@ export default function AboutShowcase() {
     </section>
 
     <section className="about-block about-directions">
-      <Topline left="03 / SELECTED DIRECTIONS" right="CONCEPTUAL WORK" />
-      <Heading note={<>A glimpse into the worlds we love to create.<br />Conceptual studies, made to imagine what’s<br />possible.</>}>Visuals that speak<br />before <em>words.</em></Heading>
+      <Topline left="03 / SELECTED DIRECTIONS" right="BRANDING & CREATIVE SERVICES" />
+      <Heading note={<>Brand identities, social content and visual stories.<br />Creative directions shaped around<br />your business.</>}>Visuals that speak<br />before <em>words.</em></Heading>
       <div className="about-concepts">
-        <article><button type="button" className="about-concept about-concept-form" onClick={() => openPreview('Form follows feeling')} aria-label="Explore Form follows feeling"><small>H / 01</small><span>FORM<br /><em>FOLLOWS</em><br />FEELING</span><small>A STUDY IN RESTRAINT<br />TYPE / TONE / TEXTURE</small></button><div className="about-concept-caption"><h3>Form follows feeling</h3><span>01</span><p>Conceptual identity / 2025</p></div></article>
-        <div className="about-concept-stack"><article><button type="button" className="about-concept about-concept-objects" onClick={() => openPreview('Objects of everyday')} aria-label="Explore Objects of everyday"><span className="about-object-book">OBJECTS<br />OF EVERYDAY<small>01</small></span><ArrowUpRight className="about-concept-arrow" size={16} /></button><div className="about-concept-caption"><h3>Objects of everyday</h3><span>02</span><p>Packaging study / 2025</p></div></article><article><button type="button" className="about-concept about-concept-ritual" onClick={() => openPreview('A quieter ritual')} aria-label="Explore A quieter ritual"><small>A QUIETER<br />RITUAL</small><span>A</span><ArrowUpRight className="about-concept-arrow" size={16} /></button><div className="about-concept-caption"><h3>A quieter ritual</h3><span>03</span><p>Art direction / 2025</p></div></article></div>
+        <article><button type="button" className="about-concept about-concept-form" onClick={() => openPreview('Brands with clarity')} aria-label="Explore Brands with clarity"><small>H / 01</small><span>BRANDS<br /><em>WITH</em><br />CLARITY</span><small>IDENTITY WITH PURPOSE<br />LOGO / COLOUR / TYPOGRAPHY</small></button><div className="about-concept-caption"><h3>Brands with clarity</h3><span>01</span><p>Brand identity & strategy</p></div></article>
+        <div className="about-concept-stack"><article><button type="button" className="about-concept about-concept-objects" onClick={() => openPreview('Content that connects')} aria-label="Explore Content that connects"><span className="about-object-book">CONTENT<br />THAT CONNECTS<small>01</small></span><ArrowUpRight className="about-concept-arrow" size={16} /></button><div className="about-concept-caption"><h3>Content that connects</h3><span>02</span><p>Social media & creative content</p></div></article><article><button type="button" className="about-concept about-concept-ritual" onClick={() => openPreview('Spaces in focus')} aria-label="Explore Spaces in focus"><small>SPACES<br />IN FOCUS</small><span>H</span><ArrowUpRight className="about-concept-arrow" size={16} /></button><div className="about-concept-caption"><h3>Spaces in focus</h3><span>03</span><p>Architectural photography & films</p></div></article></div>
       </div>
-      <p className="about-note"><span aria-hidden="true">✳</span> These are creative explorations, not client commissions. Your story will be uniquely yours.</p>
+      <p className="about-note"><span aria-hidden="true">✳</span> From a distinctive brand identity to engaging content and architectural visuals, each direction starts with your business.</p>
     </section>
 
     <section className="about-block about-visual-stories">
@@ -130,14 +130,14 @@ export default function AboutShowcase() {
 
     <section className="about-block about-client-work">
       <Topline left="05 / SELECTED CLIENT WORK" right="FEATURED PROJECT" />
-      <Heading note={<span className="about-client-name">T3 ASSOCIATES<em>Temple City</em></span>}>Selected<br /><em>client work.</em></Heading>
-      <div className="about-client-grid"><div><SamplePhoto image="/media-previews/Temple%20city.jpg" alt="Temple City project film still" className="about-client-architecture" /></div><div><ShowcaseVideo src="/Temple%20city.mp4" label="Temple City project film for T3 Associates" className="about-client-production" /><p className="about-client-services">BRANDING · PHOTOGRAPHY · VIDEOGRAPHY · CREATIVE PRODUCTION</p><p>Temple City — a project film for T3 Associates.</p></div></div>
+      <Heading note={<span className="about-client-name">Team 3 Associates<em>Temple City</em></span>}>Selected<br /><em>client work.</em></Heading>
+      <div className="about-client-grid"><div><SamplePhoto image="/media-previews/Temple%20city.jpg" alt="Temple City project film still" className="about-client-architecture" /></div><div><ShowcaseVideo src="/Temple%20city.mp4" label="Temple City project film for Team 3 Associates" className="about-client-production" /><p className="about-client-services">BRANDING · PHOTOGRAPHY · VIDEOGRAPHY · CREATIVE PRODUCTION</p><p>Temple City — a project film for Team 3 Associates.</p></div></div>
     </section>
 
     <section className="about-block about-partners">
       <Topline left="06 / OUR CREATIVE PARTNERS" right="CLIENT NAMES · TYPE ONLY" />
       <Heading>Good people.<br /><em>Good work.</em></Heading>
-      <div className="about-partner-names"><span>T3 Associates</span><span>JP Aluminium Interior</span><span>Sun Holidays</span></div>
+      <div className="about-partner-names"><span>Team 3 Associates</span><span>JP Aluminium Interior</span><span>Sun Holidays</span></div>
       <p className="about-note">Official client logo files were not present in the project. Names are shown as plain text, not recreated logos.</p>
     </section>
 
@@ -152,6 +152,6 @@ export default function AboutShowcase() {
       <div className="about-industry-grid"><h2>Built for<br />businesses with<br /><em>ambition.</em></h2><ol>{['Fashion & Lifestyle', 'Retail & E-commerce', 'Food & Hospitality', 'Travel & Tourism', 'Healthcare', 'Real Estate', 'Technology & Startups', 'Education'].map((industry, i) => <li key={industry}><span>0{i + 1}</span>{industry}</li>)}</ol></div>
     </section>
 
-    <dialog ref={previewRef} className="about-concept-dialog" aria-labelledby="about-preview-title" onClick={event => { if (event.target === event.currentTarget) previewRef.current?.close() }}><button type="button" aria-label="Close creative preview" onClick={() => previewRef.current?.close()}><X size={22} /></button><small>HYNOX / CREATIVE DIRECTION</small><h2 id="about-preview-title">{preview}</h2><p>This is a visual direction sample. Contact us to discuss a creative project for your brand.</p><Link href="/contact">Start a conversation <ArrowUpRight size={16} /></Link></dialog>
+    <dialog ref={previewRef} className="about-concept-dialog" aria-labelledby="about-preview-title" onClick={event => { if (event.target === event.currentTarget) previewRef.current?.close() }}><button type="button" aria-label="Close creative preview" onClick={() => previewRef.current?.close()}><X size={22} /></button><small>HYNOX / CREATIVE DIRECTION</small><h2 id="about-preview-title">{preview}</h2><p>Explore brand identity, social media content, architectural photography and films with HYNOX. Let’s shape the right creative direction for your business.</p><Link href="/contact">Start a conversation <ArrowUpRight size={16} /></Link></dialog>
   </div>
 }

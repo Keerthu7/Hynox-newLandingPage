@@ -14,7 +14,7 @@ export const workItems: WorkItem[] = [
   },
   {
     "id": "tech-1",
-    "title": "Team3 Associates",
+    "title": "Team 3 Associates",
     "group": "Technology",
     "categories": [
       "Web Development"
@@ -131,7 +131,7 @@ export const workItems: WorkItem[] = [
   },
   {
     "id": "creative-0",
-    "title": "Team3 Associates",
+    "title": "Team 3 Associates",
     "group": "Branding & Creative",
     "categories": [
       "Branding"
@@ -202,7 +202,7 @@ export const workItems: WorkItem[] = [
   },
   {
     "id": "creative-7",
-    "title": "Temple City — T3 Associates",
+    "title": "Temple City — Team 3 Associates",
     "group": "Branding & Creative",
     "categories": [
       "Videography"
@@ -235,7 +235,7 @@ export const workItems: WorkItem[] = [
   },
   {
     "id": "creative-10",
-    "title": "Team3 Associates",
+    "title": "Team 3 Associates",
     "group": "Branding & Creative",
     "categories": [
       "Social Media Marketing",
