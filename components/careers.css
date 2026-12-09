@@ -64,3 +64,12 @@
 .careers .career-type { font-size:12px;padding:6px 10px; }
 .careers .career-apply { font-size:14px;padding:9px 14px; }
 .careers .career-card dl { font-size:13px; }
+
+@media(max-width:620px) {
+  .application-form input,.application-form select,.application-form textarea { font-size:16px; }
+  .application-form label,.application-phone { min-width:0; }
+  .application-phone { grid-template-columns:1fr; }
+  .application-form button,.career-apply,.career-back { min-height:44px; }
+  .career-back { display:inline-flex;align-items:center; }
+  .career-detail-actions { flex-wrap:wrap;gap:14px; }
+}

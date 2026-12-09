@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SitePage from '@/components/site-page'
 
 export const metadata: Metadata = {
-  title: 'Branding & Creative Services in Coimbatore | HYNOX',
-  description: 'Build a distinctive brand with HYNOX. Explore brand identity, graphic design, packaging, photography, videography and digital branding in Coimbatore.',
+  title: 'Branding, Photography & Videography in Coimbatore | HYNOX',
+  description: 'Brand strategy, logo design, social media content, architectural photography and videography in Coimbatore. Explore HYNOX creative services and work.',
 }
 
 export default function Page() {

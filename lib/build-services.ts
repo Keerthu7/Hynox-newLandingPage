@@ -1,8 +1,8 @@
 export const buildServices = [
   {
     slug: 'web-development', title: 'Web Development', category: 'Web Development',
-    headline: 'A better place for your business online.',
-    description: 'From a business website to a customer portal, we shape responsive digital experiences around your audience and the way your business works.',
+    headline: 'Web development for your business.',
+    description: 'Our Coimbatore web development team builds responsive business websites, web applications and customer portals around your audience, content and business workflows.',
     technologies: ['React', 'Next.js', 'Node.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Vercel'],
     capabilities: ['Business websites & redesigns', 'Customer portals & dashboards', 'Booking and e-commerce experiences', 'Payments, CRM and API connections'],
     benefits: 'Responsive layouts, technical SEO, performance optimisation and manageable content, with support beyond launch.',
@@ -10,8 +10,8 @@ export const buildServices = [
   },
   {
     slug: 'software-development', title: 'Software Development', category: 'Software Development',
-    headline: 'Less manual work. More room to grow.',
-    description: 'Bring operations into a connected system. We plan software around your processes, from customer follow-ups and stock to reporting and day-to-day administration.',
+    headline: 'Custom software. Connected workflows.',
+    description: 'HYNOX develops custom business software in Coimbatore, connecting ERP, CRM, inventory and reporting with the processes your team uses every day.',
     technologies: ['Python', 'Django', 'PostgreSQL', 'Docker', 'AWS', 'GraphQL', 'React'],
     capabilities: ['ERP and CRM systems', 'Inventory and business reporting', 'Role-based admin dashboards', 'Workflow automation & integrations'],
     benefits: 'Clear user permissions, secure data handling and useful reporting, with migration and team training planned around your needs.',
@@ -19,8 +19,8 @@ export const buildServices = [
   },
   {
     slug: 'app-development', title: 'App Development', category: 'App Development',
-    headline: 'Your workflow, within easy reach.',
-    description: 'Build a mobile experience around the tasks people need to complete. Our JP Interiors app brings quotations and business management into a practical mobile workflow.',
+    headline: 'Mobile apps built for real tasks.',
+    description: 'Our mobile app development team plans interfaces around customer and business tasks. The JP Interiors app brings quotations and business management into a practical mobile workflow.',
     technologies: [],
     capabilities: ['Business and customer applications', 'Quotations and operational workflows', 'Connected accounts and business data', 'Mobile interfaces designed around key tasks'],
     benefits: 'We agree the platform, framework and integrations after understanding your users and requirements.',
@@ -28,8 +28,8 @@ export const buildServices = [
   },
   {
     slug: 'shopify-development', title: 'Shopify Development', category: 'Shopify Development',
-    headline: 'From first browse to a confident checkout.',
-    description: 'Create a storefront that feels like your brand and makes shopping straightforward. We connect store design, product organisation, payments and delivery into one experience.',
+    headline: 'Shopify stores built for your brand.',
+    description: 'Shopify development for retail and clothing brands, delivered by our Coimbatore team. We connect store design, product collections, payments and shipping into a mobile-friendly shopping experience.',
     technologies: ['Shopify', 'Razorpay', 'Shiprocket', 'Shopify Flow', 'Microsoft Clarity'],
     capabilities: ['Store setup & theme customisation', 'Product collections & store migration', 'Payment and shipping integrations', 'Wholesale features & marketing connections'],
     benefits: 'Mobile-friendly shopping, search-ready product pages, order updates and tracking, with training for the team managing your store.',

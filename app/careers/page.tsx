@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SitePage from '@/components/site-page'
 
 export const metadata: Metadata = {
-  title: 'Careers at HYNOX | Jobs & Internships',
-  description: 'Explore hybrid internships and full-time opportunities in software development, design, marketing and business development at HYNOX.',
+  title: 'Design, Marketing & Tech Careers in Coimbatore | HYNOX',
+  description: 'Find internships and full-time opportunities at HYNOX in Coimbatore, across graphic design, video editing, sales, content and digital marketing.',
 }
 
 export default function Page() {

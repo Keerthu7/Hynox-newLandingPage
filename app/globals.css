@@ -126,7 +126,7 @@ main { overflow: clip; }
 .service-row h4 { font-size:14px; font-weight:500; margin:0 0 5px; }
 .service-row p { font-size:11px; color:var(--muted-foreground); margin:0; }
 .service-row>svg { color:var(--muted-foreground); }
-.products { padding:82px 10.4vw 94px; background:var(--background); }
+.products { padding:36px 10.4vw 94px; background:var(--background); }
 .products-heading { display:flex; align-items:baseline; justify-content:space-between; gap:20px; border-bottom:1px solid var(--border); padding-bottom:20px; }
 .products-heading .eyebrow { color:var(--accent); }
 .products-heading h2 { margin:0; font-size:clamp(27px,3.6vw,44px); letter-spacing:-.06em; font-weight:500; }
@@ -229,7 +229,7 @@ main { overflow: clip; }
   .header-descriptor { display:none; }
   .services { padding:110px 7vw; }
   .section-heading { margin-bottom:65px; }
-  .products { padding:72px 7vw 78px; }
+  .products { padding:30px 7vw 78px; }
   .service-section { gap:5%; }
   .story { min-height:340px; }
   .story-visual { min-height:340px; }
@@ -263,7 +263,7 @@ main { overflow: clip; }
   .section-heading h2 { font-size:clamp(48px,12vw,70px); }
   .section-heading>p { justify-self:start;margin:0;max-width:300px; }
   .service-section { grid-template-columns:1fr;gap:24px;padding:32px 0 42px; }
-  .products { padding:58px 6vw 68px; }
+  .products { padding:24px 6vw 68px; }
   .products-heading { display:block; }
   .products-heading h2 { margin-top:13px;font-size:35px; }
   .products-grid { grid-template-columns:1fr;gap:14px;margin-top:18px; }
@@ -354,3 +354,26 @@ main { overflow: clip; }
 
 .hero { padding-top:56px; }
 @media(max-width:620px) { .hero { padding-top:42px; } }
+
+/* Keep the final service row close to the products section. */
+.services { padding-bottom:20px; }
+.services>.service-section:last-child { padding-bottom:0; }
+@media(max-width:620px) { .services { padding-bottom:16px; } }
+
+/* Mobile controls stay readable and easy to tap. */
+@media(max-width:620px) {
+  .menu-toggle { min-width:44px;min-height:44px; }
+  .main-nav { max-height:calc(100dvh - 61px);overflow-y:auto;gap:4px;padding-block:12px; }
+  .main-nav a { display:flex;align-items:center;min-height:44px;width:100%; }
+  .floating-review { width:64px;height:90px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));border-radius:15px; }
+  .floating-review-video { border-radius:13px; }
+  .floating-review-label { left:3px;right:3px;bottom:4px;font-size:8px;gap:3px;padding:4px 2px; }
+  .floating-review-label>span { width:5px;height:5px; }
+  .floating-review-toggle { width:36px;height:36px; }
+  .floating-review-close { width:30px;height:30px;right:-6px;top:-10px; }
+  main:has(.contact-page)~.floating-review,main:has(.career-application)~.floating-review { display:none; }
+  .site-footer a { overflow-wrap:anywhere; }
+  .site-footer li a { display:inline-flex;align-items:center;min-height:36px; }
+  .footer-socials a { width:44px;height:44px; }
+  .site-footer-bottom nav a { min-height:36px;display:inline-flex;align-items:center; }
+}

@@ -7,10 +7,10 @@ import { ArrowDown, ArrowUpRight, Plus, Minus, X, Play, Pause } from 'lucide-rea
 import './about-showcase.css'
 
 const services = [
-  { title: <>Brand identity<br />&amp; strategy</>, description: 'Build a brand with clarity, character, and a distinctive identity.', items: ['Brand Strategy & Positioning', 'Brand Naming', 'Logo Design', 'Visual Identity Systems', 'Typography & Color Systems', 'Brand Guidelines', 'Rebranding'] },
+  { title: <>Brand identity<br />&amp; strategy</>, description: 'Brand strategy, logo design and visual identity for businesses ready to build recognition.', items: ['Brand Strategy & Positioning', 'Brand Naming', 'Logo Design', 'Visual Identity Systems', 'Typography & Color Systems', 'Brand Guidelines', 'Rebranding'] },
   { title: <>Graphic &amp;<br />packaging design</>, description: 'Transform products and ideas into memorable visual experiences.', items: ['Packaging Design', 'Print Design', 'Brochures & Catalogues', 'Editorial Design', 'Business Stationery', 'Marketing Collateral', 'Presentation Design'] },
-  { title: <>Photography &amp;<br />videography</>, description: 'Capture your brand through visuals that communicate quality and emotion.', items: ['Brand Photography', 'Product Photography', 'Architectural Photography', 'Commercial Films', 'Brand Films', 'Promotional Videos', 'Reels & Short-form Content'] },
-  { title: <>Content &amp; creative<br />production</>, description: 'Create content that captures attention and builds meaningful connections.', items: ['Creative Direction', 'Campaign Concepts', 'Content Strategy', 'Scriptwriting', 'Art Direction', 'Social Media Content'] },
+  { title: <>Photography &amp;<br />videography</>, description: 'Architectural photography, promotional videography and brand films by our Coimbatore creative team.', items: ['Brand Photography', 'Architectural Photography', 'Commercial Films', 'Brand Films', 'Promotional Videos', 'Reels & Short-form Content'] },
+  { title: <>Content &amp; creative<br />production</>, description: 'Social media content, campaign visuals and short-form videos shaped around your audience.', items: ['Creative Direction', 'Campaign Concepts', 'Content Strategy', 'Scriptwriting', 'Art Direction', 'Social Media Content'] },
   { title: <>Digital<br />branding</>, description: 'Shape a consistent brand presence across every digital touchpoint.', items: ['Website Design', 'Digital Brand Guidelines', 'Social Media Identity', 'UI & UX Design', 'E-commerce Creative', 'Digital Campaign Assets'] },
 ]
 
@@ -84,14 +84,14 @@ export default function AboutShowcase() {
     <section className="about-brand-hero">
       <Topline left="HYNOX / BRANDING & CREATIVE" right="COIMBATORE, INDIA" />
       <h1>Make your brand<br />impossible to <em>ignore.</em></h1>
-      <div className="about-hero-bottom"><p>We build distinctive identities, compelling visuals, and<br />digital experiences that make businesses stand out.</p><div><Link href="/contact" className="about-solid-link">Start a project <ArrowUpRight size={16} /></Link><a href="#about-capabilities">Explore our services <ArrowDown size={16} /></a></div></div>
+      <div className="about-hero-bottom"><p>A branding company in Coimbatore creating brand identities,<br />social media content, photography and videography.</p><div><Link href="/contact" className="about-solid-link">Start a project <ArrowUpRight size={16} /></Link><a href="#about-capabilities">Explore our services <ArrowDown size={16} /></a></div></div>
       <div className="about-brand-image"><Image src="/about-reference/brand-flatlay.jpg" alt="Black and green brand stationery, a bottle and a lemon on a sunlit stone surface" width={2140} height={1040} sizes="90vw" priority /></div>
       <a className="about-scroll" href="#about-perspective">SCROLL TO EXPLORE <ArrowDown size={14} /></a>
     </section>
 
     <section className="about-block about-perspective" id="about-perspective">
       <Topline left="01 / A POINT OF VIEW" right="BUILT WITH INTENTION" />
-      <div className="about-perspective-grid"><h2>Great brands are<br />built with <em>intention.</em></h2><div><span className="about-star" aria-hidden="true">✳</span><p>From the first impression to every interaction, we create brands that look distinctive, feel meaningful, and leave a lasting impression.</p><small>INDEPENDENT THINKING. COIMBATORE ROOTS.</small></div></div>
+      <div className="about-perspective-grid"><h2>Great brands are<br />built with <em>intention.</em></h2><div><span className="about-star" aria-hidden="true">✳</span><p>Our branding and creative team connects brand strategy, visual identity and content production to help customers recognise and understand your business.</p><small>INDEPENDENT THINKING. COIMBATORE ROOTS.</small></div></div>
       <div className="about-rule-line"><span>GOOD DESIGN DOESN’T SHOUT.</span><span>IT STAYS WITH YOU.</span></div>
     </section>
 
@@ -138,7 +138,7 @@ export default function AboutShowcase() {
       <Topline left="06 / OUR CREATIVE PARTNERS" right="CLIENT NAMES · TYPE ONLY" />
       <Heading>Good people.<br /><em>Good work.</em></Heading>
       <div className="about-partner-names"><span>Team 3 Associates</span><span>JP Aluminium Interior</span><span>Sun Holidays</span></div>
-      <p className="about-note">Official client logo files were not present in the project. Names are shown as plain text, not recreated logos.</p>
+      <p className="about-note">Branding, website development and visual content for businesses across interiors, manufacturing and travel.</p>
     </section>
 
     <section className="about-block about-process">

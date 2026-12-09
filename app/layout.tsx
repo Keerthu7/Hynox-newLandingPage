@@ -3,11 +3,11 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'HYNOX — Software & Branding Company',
-  description: 'Building brands. Developing technology. HYNOX combines software engineering, creative branding and digital growth to help businesses move forward.',
+  title: 'Software Development & Branding Company in Coimbatore | HYNOX',
+  description: 'HYNOX is a software development and branding company in Coimbatore offering websites, apps, Shopify stores, social media, photography and videography.',
   openGraph: {
-    title: 'HYNOX — Software & Branding Company',
-    description: 'Building brands. Developing technology.',
+    title: 'Software Development & Branding Company in Coimbatore | HYNOX',
+    description: 'Web and app development, custom software, branding, photography and videography from Coimbatore.',
     type: 'website',
     images: ['/hynox-hero.png'],
   },

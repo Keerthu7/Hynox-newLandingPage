@@ -27,6 +27,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <aside className="case-client"><h2>{item.name}</h2><dl>{[['Client', item.name], ['Industry', item.industry], ['Services', item.services], ['Location', item.location]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><div><h3>What could we build for you?</h3><p>Tell us about your business and your next challenge.</p><Link href="/contact">Start a conversation</Link></div></aside>
     </div>
     <section className="case-more"><div className="case-more-heading"><h2>More case studies</h2><Link href="/case-studies">View all</Link></div><div>{caseStudies.filter(study => study.slug !== slug).slice(0, 3).map(study => <Link href={`/case-studies/${study.slug}`} key={study.slug}><img src={study.image} alt={`${study.name} project`} loading="lazy" /><span>{study.category}</span><h3>{study.name}</h3><p>{study.title}</p></Link>)}</div></section>
-    <section className="case-cta"><div><h2>Ready for your next chapter?</h2><p>Let&apos;s plan a solution around your business.</p></div><Link href="/contact">Talk to our team</Link></section>
+    <section className="case-cta"><div><h2>Ready for your next chapter?</h2><p>Discuss website, Shopify or custom software development with our Coimbatore team.</p></div><Link href="/contact">Talk to our team</Link></section>
   </article></SitePage>
 }

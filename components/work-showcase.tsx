@@ -32,7 +32,7 @@ export default function WorkShowcase() {
   }
 
   return <div className="work-portfolio">
-    <header className="work-page-heading"><span className="eyebrow">OUR WORK</span><h1>Technology built.<br /><em>Brands brought to life.</em></h1><p>Explore our development projects and creative work, one discipline at a time.</p></header>
+    <header className="work-page-heading"><span className="eyebrow">OUR WORK</span><h1>Technology built.<br /><em>Brands brought to life.</em></h1><p>Explore HYNOX website, app, Shopify and software projects alongside branding, architectural photography, videography and social media work.</p></header>
     <div className="work-group-filters" aria-label="Work disciplines">{['All Work', 'Technology', 'Branding & Creative'].map(item => <button type="button" key={item} onClick={() => changeGroup(item)} aria-pressed={group === item}>{item}</button>)}</div>
     {(group === 'All Work' || group === 'Technology') && gallery('Technology', 'Websites, stores, apps and the software behind businesses.', technologyCategories, technologyFilter, setTechnologyFilter)}
     {(group === 'All Work' || group === 'Branding & Creative') && gallery('Branding & Creative', 'Identity, photography, films and campaigns that bring brands into focus.', creativeCategories, creativeFilter, setCreativeFilter)}

@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SitePage from '@/components/site-page'
 
 export const metadata: Metadata = {
-  title: 'Contact HYNOX | Discuss Your Project',
-  description: 'Contact HYNOX for website development, custom software, branding, photography and videography. Find our Coimbatore office, call or email our team, or send a project enquiry on WhatsApp.',
+  title: 'Contact HYNOX | Software & Branding Company, Coimbatore',
+  description: 'Contact HYNOX in Coimbatore for web and app development, custom software, Shopify, branding, photography and videography. Discuss your project with our team.',
 }
 
 export default function Page() {

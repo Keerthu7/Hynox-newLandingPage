@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SitePage from '@/components/site-page'
 
 export const metadata: Metadata = {
-  title: 'Blog | Technology, Branding & Growth — HYNOX',
-  description: 'Explore HYNOX articles on web development, e-commerce, business automation, mobile apps and digital marketing.',
+  title: 'Website, Software & Digital Marketing Guides | HYNOX Blog',
+  description: 'Read practical HYNOX guides on website development, Shopify, mobile apps, software and digital marketing for Coimbatore businesses and beyond.',
 }
 
 export default function Page() {

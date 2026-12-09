@@ -25,8 +25,8 @@ export default function ContactPage() {
         </div>
       </div>
       <div className="contact-form-panel">
-        <h1>Send us a Message</h1>
-        <p>Tell us about your project. We&apos;d love to hear from you.</p>
+        <h1>Talk to HYNOX</h1>
+        <p>Talk to our Coimbatore team about website development, software, branding, photography or videography.</p>
         <form className="contact-enquiry-form" onSubmit={sendMessage}>
           <label htmlFor="contact-name">Full Name <span>*</span></label>
           <input id="contact-name" name="name" autoComplete="name" placeholder="Enter your name" required maxLength={100} pattern=".*\S.*" />

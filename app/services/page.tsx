@@ -3,8 +3,8 @@ import BuildServicesPage from '@/components/build-services-page'
 import { buildServices } from '@/lib/build-services'
 
 export const metadata = {
-  title: 'Web, App, Software & Shopify Development | HYNOX',
-  description: 'Explore our development services, technologies, process and completed projects.',
+  title: 'Web, App & Software Development in Coimbatore | HYNOX',
+  description: 'Explore HYNOX web development, mobile apps, custom software and Shopify services in Coimbatore, with technologies, delivery process and completed projects.',
 }
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ service?: string }> }) {

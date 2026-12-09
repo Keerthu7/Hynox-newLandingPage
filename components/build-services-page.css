@@ -33,3 +33,5 @@
 .build-contact>a { font-size:13px; }
 @media(max-width:900px) { .build-service-overview { gap:26px; } .build-process ol { grid-template-columns:repeat(2,1fr); } }
 @media(max-width:620px) { .build-services-page { padding:26px 6vw 36px; } .build-service-overview { display:flex;flex-direction:column;align-items:stretch;gap:20px; } .build-service-section { padding:26px 0; } .build-featured-project img { aspect-ratio:1.5; } .build-filters button { font-size:12px;padding:9px 12px; } .build-technology { padding:16px; } .build-process ol { gap:18px; } }
+
+@media(max-width:620px) { .build-filters button { min-height:44px; } .build-featured-project>span { flex-wrap:wrap; } }

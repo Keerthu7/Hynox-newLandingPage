@@ -19,7 +19,7 @@ export default function BuildServicesPage({ initialService = 'all' }: { initialS
   }
   function open(item: WorkItem) { setPreview(item); dialog.current?.showModal() }
   return <div className="build-services-page">
-    <header className="build-page-heading"><span className="eyebrow">BUILD / OUR SERVICES</span><h1>Technology built<br />around your business.</h1><p>Explore what we build, the tools behind it and the projects we have delivered.</p></header>
+    <header className="build-page-heading"><span className="eyebrow">BUILD / OUR SERVICES</span><h1>Technology built<br />around your business.</h1><p>Web, app, custom software and Shopify development from Coimbatore. Explore our technologies, process and completed client projects.</p></header>
     <nav className="build-filters" aria-label="Filter development services">{[{ slug: 'all', title: 'All services' }, ...buildServices].map(service => <button type="button" key={service.slug} aria-pressed={active === service.slug} onClick={() => select(service.slug)}>{service.title}</button>)}</nav>
     <div className="build-service-sections">{visible.map(service => {
       const index = buildServices.findIndex(item => item.slug === service.slug)
