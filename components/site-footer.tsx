@@ -2,8 +2,8 @@ import Link from 'next/link'
 import './site-footer.css'
 
 const services = [
-  ['Web Development', '/services/web-development'], ['App Development', '/services/app-development'],
-  ['Software', '/services/software-development'], ['Branding', '/branding'],
+  ['Web Development', '/services?service=web-development'], ['App Development', '/services?service=app-development'],
+  ['Software', '/services?service=software-development'], ['Branding', '/branding'],
   ['Social Media Marketing', '/branding'], ['Videography & Photography', '/branding'],
 ]
 

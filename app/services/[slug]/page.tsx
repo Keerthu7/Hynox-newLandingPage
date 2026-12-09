@@ -1,6 +1,4 @@
 import { notFound, redirect } from 'next/navigation'
-import SitePage from '@/components/site-page'
-import ServiceProjects from '@/components/service-projects'
 import { services } from '@/lib/services'
 
 export function generateStaticParams() {
@@ -18,5 +16,5 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const service = services.find(item => item.slug === slug)
   if (!service) notFound()
   if (['branding', 'social-media-marketing', 'photography-videography'].includes(slug)) redirect('/branding')
-  return <SitePage view="service-detail"><ServiceProjects service={service} /></SitePage>
+  redirect(`/services?service=${slug}`)
 }
